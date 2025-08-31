@@ -3,8 +3,8 @@ NVCC = nvcc
 CC = gcc
 
 # CUDA 
-GPU_ARCH = compute_75
-SM_ARCH = sm_75
+GPU_ARCH = compute_86
+SM_ARCH = sm_86
 CUDA_HEADERS = /usr/local/cuda/include
 CUDA_LIBS = /usr/local/cuda/lib64
 
@@ -21,4 +21,4 @@ nms.o:  nms.cu nms.h config.h
 	$(NVCC) -o nms.o -c nms.cu -O3 -gencode=arch=$(GPU_ARCH),code=$(SM_ARCH) 
 
 clean:
-	rm -f nmstest nmstest.o nms.o
+	rm -f nmstest nmstest.o nms.o output.txt oscarsdets.png gpu-nms.out
